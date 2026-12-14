@@ -14,15 +14,15 @@ jobs:
     steps:
       - name: Fetch APK
         run: |
-          curl -sSL -o Gemini.apk "https://aka.doubaocdn.com/s/hBVylhPCNP"
+          curl -sSL -o Gemini.apk "https://aka.doubaocdn.com/s/sBfM7opahv"
           ls -l Gemini.apk
           file Gemini.apk || true
       - name: Create release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v1.0 Gemini.apk \
+          gh release create v1.1 Gemini.apk \
             --repo ${{ github.repository }} \
-            --title "Gemini 安卓版 v1.0" \
-            --notes "首个版本：复刻 Gemini 网页版界面，内置模型对话，安装即用。仅支持安卓。" \
-            || gh release upload v1.0 Gemini.apk --repo ${{ github.repository }} --clobber
+            --title "Gemini 安卓版 v1.1（DeepSeek）" \
+            --notes "本版改动：对话能力改为仅接入 DeepSeek，界面上移除模型选择入口。仅支持安卓。" \
+            || gh release upload v1.1 Gemini.apk --repo ${{ github.repository }} --clobber
